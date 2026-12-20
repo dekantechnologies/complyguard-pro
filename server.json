@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.dekantechnologies/complyguard-pro",
+  "description": "Mathematical checksum-verified reversible LLM/RAG PII pseudonymizer & OWASP CycloneDX v1.6 AI-BOM / EU AI Act dossier generator.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/dekantechnologies/complyguard-pro",
+    "source": "github"
+  }
+}

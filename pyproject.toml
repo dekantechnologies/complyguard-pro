@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "complyguard-pro"
+version = "1.0.0"
+description = "Checksum-Verified Reversible LLM/RAG PII Vault & OWASP CycloneDX v1.6 AI-BOM / EU AI Act (Aug 2026) Compliance Suite"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Dekan Technologies Co.", email = "rwu@dekantechnologies.com"}]
+keywords = ["pii-redaction", "eu-ai-act", "cyclonedx", "aibom", "gdpr", "pdpo", "mcp", "rag-privacy"]
+
+[project.scripts]
+complyguard = "complyguard_pro.complyguard_pro:cli_main"
+complyguard-mcp = "complyguard_pro.complyguard_mcp_server:mcp_main"
+
+[tool.setuptools.packages.find]
+include = ["complyguard_pro*"]

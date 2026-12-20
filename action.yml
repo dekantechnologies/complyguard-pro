@@ -1,0 +1,11 @@
+name: 'ComplyGuard Pro — CycloneDX v1.6 AI-BOM & EU AI Act Gate'
+description: 'Generates OWASP CycloneDX v1.6 AI-BOM (ML-BOM), classifies EU AI Act Annex III/Art. 50 risk, and checks hardcoded PII/secrets'
+inputs:
+  project-dir:
+    description: 'Repository path to scan'
+    default: '.'
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: python ${{ github.action_path }}/complyguard_pro/complyguard_pro.py --scan-repo "${{ inputs.project-dir }}" --out-dir ./complyguard-artifacts
