@@ -30,22 +30,27 @@ from typing import Any
 # 1. Exact Mathematical Checksum Verifiers (Eliminates Numeric-ID False Positives)
 # ---------------------------------------------------------------------------
 def verify_luhn_card(raw: str) -> bool:
-    """Verifies PCI-DSS Luhn MOD-10 checksum + valid major card network prefix (Visa/MC/Amex/Discover/UnionPay)."""
+    """Verifies PCI-DSS / ISO-7812 Luhn MOD-10 checksum + valid card network prefix (12–19 digits)."""
     digits = [int(ch) for ch in raw if ch.isdigit()]
     n = len(digits)
-    if n < 13 or n > 19:
+    if n < 12 or n > 19:
         return False
     if len(set(digits)) == 1:
         return False
     s_dig = "".join(str(d) for d in digits)
-    # Require real IIN/BIN prefix (4 Visa, 51-55/2221-2720 MC, 34/37 Amex, 6011/65 Discover, 62 UnionPay)
-    if not (
-        s_dig.startswith(("4", "34", "37", "6011", "65", "62"))
-        or (len(s_dig) >= 2 and 51 <= int(s_dig[:2]) <= 55)
-        or (len(s_dig) >= 4 and 2221 <= int(s_dig[:4]) <= 2720)
-    ):
+    # Full ISO/IEC 7812 IIN/BIN prefixes: Visa (4), Amex (34/37), Diners (30/36/38/39), JCB (35/2131/1800),
+    # Mastercard (51-55, 2221-2720), Maestro/Laser (50, 56-58, 63, 67), Discover (6011, 64, 65), UnionPay (62)
+    p2 = int(s_dig[:2]) if len(s_dig) >= 2 else 0
+    p4 = int(s_dig[:4]) if len(s_dig) >= 4 else 0
+    valid_prefix = (
+        s_dig.startswith("4")
+        or p2 in (30, 34, 35, 36, 37, 38, 39, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 62, 63, 64, 65, 67)
+        or (2221 <= p4 <= 2720)
+        or p4 in (2131, 1800)
+    )
+    if not valid_prefix:
         return False
-    # Reject obvious Unix ms/us timestamps (1700000000000..1999999999999)
+    # Reject obvious Unix ms timestamps (1600000000000..1999999999999)
     if n == 13 and s_dig.startswith(("16", "17", "18", "19")):
         return False
     total = 0
@@ -130,11 +135,21 @@ def verify_us_ssn(raw: str, surrounding_ctx: str = "") -> bool:
 UUID_OR_HEX_RE = re.compile(r"\b(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32,64})\b")
 
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,12}\b")
-IBAN_CAND_RE = re.compile(r"\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,4})?\b")
+IBAN_CAND_RE = re.compile(r"\b[A-Za-z]{2}\d{2}(?:\s?[A-Za-z0-9]{4}){3,7}(?:\s?[A-Za-z0-9]{1,4})?\b")
 HKID_CAND_RE = re.compile(r"\b[A-Z]{1,2}\d{6}\(?[0-9A]\)?(?=\s|$|[,.;:'\"\])])")
 SGNRIC_CAND_RE = re.compile(r"\b[STFGM]\d{7}[A-Z]\b")
 USSSN_CAND_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
-CARD_CAND_RE = re.compile(r"(?<![A-Za-z0-9_\-])(?:\d[ \-]?){13,19}(?![A-Za-z0-9_\-])")
+CARD_CAND_RE = re.compile(r"(?<![A-Za-z0-9_.\-])(?:\d[ \-]?){12,19}(?![A-Za-z0-9_.\-])")
+PHONE_CAND_RE = re.compile(
+    r"(?<![A-Za-z0-9_.\-])(?:"
+    r"\+\d{1,3}[\s.\-]?\(?\d{1,4}\)?[\s.\-]?\d{3,4}[\s.\-]?\d{3,4}"
+    r"|\(\d{2,4}\)\s*\d{3,4}[\s.\-]\d{3,4}"
+    r"|\b[2-9]\d{2}[\s.\-]\d{3}[\s.\-]\d{4}\b"
+    r"|\b0[1-9]\d{2,3}\s\d{3}\s\d{3,4}\b"
+    r"|\b\d{2}-\d{2}-\d{2}-\d{2}\b"
+    r")(?![A-Za-z0-9_.\-])"
+)
+IPV4_CAND_RE = re.compile(r"(?<![A-Za-z0-9_.\-])(?:\d{1,3}\.){3}\d{1,3}(?![A-Za-z0-9_.\-])")
 LIVE_SECRET_RE = re.compile(
     r"\b(?:sk-ant-(?:api\d{2}-)?[A-Za-z0-9_\-]{16,}|sk-(?:proj-|svcacct-|live-)[A-Za-z0-9_\-]{20,}|"
     r"(?:sk|rk)_live_[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|AIzaSy[A-Za-z0-9_\-]{33})\b"
@@ -195,6 +210,24 @@ def detect_verified_pii_spans(text: str) -> list[dict[str, Any]]:
         if dom in EXAMPLE_DOMAIN_DECOYS:
             continue
         candidates.append({"start": m.start(), "end": m.end(), "type": "EMAIL", "value": tok})
+
+    for m in PHONE_CAND_RE.finditer(src):
+        tok = m.group(0).strip()
+        ctx = src[max(0, m.start() - 24):m.start()]
+        if re.search(r"(?:order|ticket|invoice|build|version|sku|trace|date|uuid|port)\s*[:=#_\-]?\s*$", ctx, re.I):
+            continue
+        if not _overlaps_protected(m.start(), m.end()):
+            candidates.append({"start": m.start(), "end": m.end(), "type": "PHONE", "value": tok})
+
+    for m in IPV4_CAND_RE.finditer(src):
+        tok = m.group(0)
+        ctx = src[max(0, m.start() - 16):m.start()]
+        if re.search(r"(?:version|ver|\bv)\s*$", ctx, re.I):
+            continue
+        octs = [int(x) for x in tok.split(".")]
+        if all(0 <= o <= 255 for o in octs) and tok not in ("127.0.0.1", "0.0.0.0", "255.255.255.255"):
+            if not _overlaps_protected(m.start(), m.end()):
+                candidates.append({"start": m.start(), "end": m.end(), "type": "IP_ADDRESS", "value": tok})
 
     # Resolve non-overlapping spans (longest/earliest first)
     candidates.sort(key=lambda x: (x["start"], -(x["end"] - x["start"])))
