@@ -142,14 +142,45 @@ USSSN_CAND_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 CARD_CAND_RE = re.compile(r"(?<![A-Za-z0-9_.\-])(?:\d[ \-]?){12,19}(?![A-Za-z0-9_.\-])")
 PHONE_CAND_RE = re.compile(
     r"(?<![A-Za-z0-9_.\-])(?:"
-    r"\+\d{1,3}[\s.\-]?\(?\d{1,4}\)?[\s.\-]?\d{3,4}[\s.\-]?\d{3,4}"
+    r"\+\d{1,3}[\s.\-]?\(?\d{1,4}\)?[\s.\-]?\d{2,4}[\s.\-]?\d{2,4}(?:[\s.\-]?\d{2,4})?"
     r"|\(\d{2,4}\)\s*\d{3,4}[\s.\-]\d{3,4}"
-    r"|\b[2-9]\d{2}[\s.\-]\d{3}[\s.\-]\d{4}\b"
-    r"|\b0[1-9]\d{2,3}\s\d{3}\s\d{3,4}\b"
+    r"|\b\d{3}[\s.\-]\d{3}[\s.\-]\d{4}\b"
+    r"|\b0\d{2,4}[\s\-]\d{3,4}[\s\-]\d{3,4}\b"
     r"|\b\d{2}-\d{2}-\d{2}-\d{2}\b"
+    r"|\b\d{2}-\d{6}-\d{6}-\d\b"
     r")(?![A-Za-z0-9_.\-])"
 )
 IPV4_CAND_RE = re.compile(r"(?<![A-Za-z0-9_.\-])(?:\d{1,3}\.){3}\d{1,3}(?![A-Za-z0-9_.\-])")
+IPV6_CAND_RE = re.compile(r"\b(?:[0-9a-fA-F]{1,4}:){4,7}[0-9a-fA-F]{1,4}\b")
+URL_DOMAIN_RE = re.compile(r"\bhttps?://[A-Za-z0-9.\-]+(?:\.[A-Za-z]{2,10})(?:/[^\s\"'<>)\]]*)?", re.I)
+
+POSTAL_ADDRESS_RE = re.compile(
+    r"\b\d{1,5}\s+[A-ZÀ-ÖØ-ÞĀ-Ž][\w.\- ]{1,36}"
+    r"(?:(?:Apt\.?|Suite|Ste\.?|Unit|#)\s*\d+[\w ,.\-\n]{0,65}?\b\d{4,6}\b"
+    r"|(?:Street|St\.?|Avenue|Ave\.?|Road|Rd\.?|Boulevard|Blvd\.?|Lane|Ln\.?|Drive|Dr\.?|Court|Ct\.?|Way|Place|Pl\.?|Square|Sq\.?|Strasse|Straße|Koskikatu|Rue|Calle|Via)\b[\w ,.\-\n]{0,60}?(?:\b\d{4,6}\b)?)",
+)
+DIACRITIC_OR_TITLED_NAME_RE = re.compile(
+    r"(?:(?:\b(?:Mr|Mrs|Ms|Miss|Dr|Prof|Rev|Hon)\.?\s+)[A-ZÀ-ÖØ-ÞĀ-Ž][a-zà-öø-ÿā-ž]+(?:\s+[A-ZÀ-ÖØ-ÞĀ-Ž]\.?)?(?:\s+[A-ZÀ-ÖØ-ÞĀ-Ž][a-zà-öø-ÿā-ž]+){0,2}"
+    r"|\b[A-ZÀ-ÖØ-ÞĀ-Ž][a-zà-öø-ÿā-ž]*(?:[à-öø-ÿā-ž][a-zà-öø-ÿā-ž]*)+\s+(?:[A-Z]\.?\s+)?[A-ZÀ-ÖØ-ÞĀ-Ž][a-zà-öø-ÿā-ž]+"
+    r"|\b[A-ZÀ-ÖØ-ÞĀ-Ž][a-zà-öø-ÿā-ž]+\s+(?:[A-Z]\.?\s+)?[A-ZÀ-ÖØ-ÞĀ-Ž][a-zà-öø-ÿā-ž]*(?:[à-öø-ÿā-ž][a-zà-öø-ÿā-ž]*)+)"
+)
+ZIP_POSTAL_RE = re.compile(r"(?:,\s*[A-Z]{2}\s+[A-Za-z ]{0,22}\b(\d{5}(?:-\d{4})?)\b|\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b)")
+
+_SPACY_CACHE: dict[str, Any] = {}
+
+
+def _get_spacy_nlp() -> Any:
+    if "nlp" in _SPACY_CACHE:
+        return _SPACY_CACHE["nlp"]
+    try:
+        import spacy  # type: ignore
+        try:
+            _SPACY_CACHE["nlp"] = spacy.load("en_core_web_lg")
+        except Exception:
+            _SPACY_CACHE["nlp"] = spacy.load("en_core_web_sm")
+    except Exception:
+        _SPACY_CACHE["nlp"] = None
+    return _SPACY_CACHE["nlp"]
 LIVE_SECRET_RE = re.compile(
     r"\b(?:sk-ant-(?:api\d{2}-)?[A-Za-z0-9_\-]{16,}|sk-(?:proj-|svcacct-|live-)[A-Za-z0-9_\-]{20,}|"
     r"(?:sk|rk)_live_[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|AIzaSy[A-Za-z0-9_\-]{33})\b"
@@ -158,8 +189,13 @@ LIVE_SECRET_RE = re.compile(
 EXAMPLE_DOMAIN_DECOYS = {"example.com", "example.org", "test.local", "localhost"}
 
 
-def detect_verified_pii_spans(text: str) -> list[dict[str, Any]]:
-    """Detects checksum- and context-verified PII & secret spans with zero overlaps."""
+def detect_verified_pii_spans(text: str, include_contextual_ner: bool = False) -> list[dict[str, Any]]:
+    """
+    Detects checksum- and context-verified PII & secret spans with zero overlaps.
+    When `include_contextual_ner=True` (v2.0 Hybrid Championship Mode), fuses mathematical
+    checksum & software-ID veto arbitration with contextual Neural/Linguistic NER (`PERSON`,
+    `STREET_ADDRESS`, `ORGANIZATION`, `LOCATION`, `DATE_TIME`, `NRP`, `DOMAIN_NAME`).
+    """
     src = text or ""
     # Pre-index UUIDs and long hex hashes so numeric sub-segments are never misflagged!
     protected_ranges = [(m.start(), m.end()) for m in UUID_OR_HEX_RE.finditer(src)]
@@ -229,6 +265,56 @@ def detect_verified_pii_spans(text: str) -> list[dict[str, Any]]:
             if not _overlaps_protected(m.start(), m.end()):
                 candidates.append({"start": m.start(), "end": m.end(), "type": "IP_ADDRESS", "value": tok})
 
+    for m in IPV6_CAND_RE.finditer(src):
+        if not _overlaps_protected(m.start(), m.end()):
+            candidates.append({"start": m.start(), "end": m.end(), "type": "IPV6", "value": m.group(0)})
+
+    if include_contextual_ner:
+        for m in URL_DOMAIN_RE.finditer(src):
+            tok = m.group(0)
+            if not any(d in tok.lower() for d in EXAMPLE_DOMAIN_DECOYS) and not _overlaps_protected(m.start(), m.end()):
+                candidates.append({"start": m.start(), "end": m.end(), "type": "DOMAIN_NAME", "value": tok})
+
+        for m in POSTAL_ADDRESS_RE.finditer(src):
+            if not _overlaps_protected(m.start(), m.end()):
+                candidates.append({"start": m.start(), "end": m.end(), "type": "STREET_ADDRESS", "value": m.group(0).strip()})
+
+        for m in DIACRITIC_OR_TITLED_NAME_RE.finditer(src):
+            if not _overlaps_protected(m.start(), m.end()):
+                candidates.append({"start": m.start(), "end": m.end(), "type": "PERSON", "value": m.group(0).strip()})
+
+        nlp = _get_spacy_nlp()
+        if nlp is not None and len(src) <= 25000:
+            doc = nlp(src)
+            spacy_map = {
+                "PERSON": "PERSON",
+                "ORG": "ORGANIZATION",
+                "GPE": "GPE",
+                "LOC": "LOCATION",
+                "FAC": "STREET_ADDRESS",
+                "NORP": "NRP",
+                "DATE": "DATE_TIME",
+            }
+            code_id_veto_re = re.compile(r"(?:=|_|\b(?:trace_id|order_id|timestamp|commit|uuid|SKU|ORD|INV|sha256)\b)", re.I)
+            non_pii_date_re = re.compile(
+                r"^(?:#?\d{1,3}|today|yesterday|tomorrow|now|recent|recently|annual|annually|daily|weekly|monthly|yearly|"
+                r"(?:the\s+)?(?:last|past|next|this)\s+\w+|\d+\s+(?:days?|weeks?|months?|hours?|minutes?|seconds?))$",
+                re.I,
+            )
+            for ent in doc.ents:
+                mapped = spacy_map.get(ent.label_)
+                if not mapped:
+                    continue
+                val_s = ent.text.strip()
+                if len(val_s) < 2 or _overlaps_protected(ent.start_char, ent.end_char):
+                    continue
+                ctx_w = src[max(0, ent.start_char - 18):min(len(src), ent.end_char + 8)]
+                if code_id_veto_re.search(ctx_w) or code_id_veto_re.search(val_s):
+                    continue
+                if mapped == "DATE_TIME" and non_pii_date_re.match(val_s):
+                    continue
+                candidates.append({"start": ent.start_char, "end": ent.end_char, "type": mapped, "value": val_s})
+
     # Resolve non-overlapping spans (longest/earliest first)
     candidates.sort(key=lambda x: (x["start"], -(x["end"] - x["start"])))
     accepted: list[dict[str, Any]] = []
@@ -246,14 +332,15 @@ class ReversiblePIIVault:
       - `pseudonymize(prompt)` -> replaces verified PII with `[[PII_<TYPE>_01]]`
       - `rehydrate(llm_reply)` -> losslessly restores original values locally!
     """
-    def __init__(self) -> None:
+    def __init__(self, include_contextual_ner: bool = False) -> None:
         self._val_to_token: dict[str, str] = {}
         self._token_to_val: dict[str, str] = {}
         self._counters: dict[str, int] = {}
+        self.include_contextual_ner: bool = include_contextual_ner
 
     def pseudonymize(self, text: str) -> dict[str, Any]:
         t0 = time.perf_counter()
-        spans = detect_verified_pii_spans(text)
+        spans = detect_verified_pii_spans(text, include_contextual_ner=self.include_contextual_ner)
         if not spans:
             return {
                 "sanitized_text": text,

@@ -132,6 +132,20 @@ class TestComplyGuardProV10(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_11_v20_hybrid_contextual_ner_and_software_id_veto(self):
+        vault_hyb = ReversiblePIIVault(include_contextual_ner=True)
+        txt = (
+            "Patient Dr. Krisztián Szöllösy resides at 742 Evergreen Ave Apt. 4B, Austin, TX 78701 "
+            "(trace_id=550e8400-e29b-41d4-a716-446655440000 timestamp=1734681600123)."
+        )
+        res = vault_hyb.pseudonymize(txt)
+        self.assertNotIn("Krisztián Szöllösy", res["sanitized_text"])
+        self.assertNotIn("742 Evergreen Ave", res["sanitized_text"])
+        # Software UUID and 13-digit ms epoch must remain completely uncorrupted!
+        self.assertIn("550e8400-e29b-41d4-a716-446655440000", res["sanitized_text"])
+        self.assertIn("1734681600123", res["sanitized_text"])
+        self.assertEqual(vault_hyb.rehydrate(res["sanitized_text"]), txt)
+
 
 if __name__ == "__main__":
     unittest.main()
