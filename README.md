@@ -5,6 +5,7 @@
 [![CycloneDX](https://img.shields.io/badge/AI--BOM-OWASP%20CycloneDX%20v1.6-0F172A)]()
 [![EU AI Act](https://img.shields.io/badge/Compliance-EU%20AI%20Act%20Aug%202026%20%7C%20GDPR%20%7C%20HK--PDPO-15803D)]()
 [![Instant Download](https://img.shields.io/badge/Stripe-Instant%20Download%20%2469-635BFF)](https://buy.stripe.com/bJe14p7PY9RtgHn0Yve3e06)
+[![dekantechnologies/complyguard-pro MCP server](https://glama.ai/mcp/servers/dekantechnologies/complyguard-pro/badges/score.svg)](https://glama.ai/mcp/servers/dekantechnologies/complyguard-pro)
 
 **Stop leaking customer payment cards, IBANs, HKIDs, SG NRICs, and US SSNs into cloud LLM prompts & RAG vector databases — and auto-generate machine-readable `OWASP CycloneDX v1.6 AI-BOM` manifests for EU AI Act (August 2026 enforcement) & enterprise procurement questionnaires in `< 50 ms`, 100% offline.**
 
@@ -35,6 +36,10 @@ uvx --from git+https://github.com/dekantechnologies/complyguard-pro complyguard 
 
 - **Live Free Browser Reversible PII Vault & AI-BOM Studio**: https://dekantechnologies.github.io/complyguard-pro/
 - **Full 5,140-Case Reproducible Benchmarks**: [`BENCHMARK_LEADERBOARD.md`](./BENCHMARK_LEADERBOARD.md)
+
+
+## Glama MCP Directory & Online Inspector
+Browse tools, inspect the security quality score, and test `complyguard-pro` online via [Glama MCP Servers (`dekantechnologies/complyguard-pro`)](https://glama.ai/mcp/servers/dekantechnologies/complyguard-pro) and [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Commercial Self-Serve Licenses (100% Automated Instant ZIP Redirect + Official Stripe Tax Invoice)
 - **[Single Company PII Vault & EU AI Act CycloneDX Kit — $69 USD](https://buy.stripe.com/bJe14p7PY9RtgHn0Yve3e06)**
