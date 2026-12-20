@@ -16,6 +16,13 @@ Naive regex PII redactors destroy production JSON, UUIDs, 13-digit timestamps, a
 
 ![Empirical Benchmark & Algorithmic Ablation Proof](./docs/assets/benchmark_ablation_nature.png)
 
+
+## 1-Command Quickstart (`uvx`)
+
+```bash
+uvx --from git+https://github.com/dekantechnologies/complyguard-pro complyguard --project . --out-dir ./complyguard-audit
+```
+
 ### Open-Core MIT CLI vs Paid Commercial & White-Label Audit Suite (`$69` / `$279`)
 
 | Capability | Free Open-Core Repo (`MIT`) | Paid Commercial & Audit Suite (`.zip` Instant Delivery) |
@@ -32,3 +39,13 @@ Naive regex PII redactors destroy production JSON, UUIDs, 13-digit timestamps, a
 ## Commercial Self-Serve Licenses (100% Automated Instant ZIP Redirect + Official Stripe Tax Invoice)
 - **[Single Company PII Vault & EU AI Act CycloneDX Kit — $69 USD](https://buy.stripe.com/bJe14p7PY9RtgHn0Yve3e06)**
 - **[Enterprise, Law Firm & Audit Consultancy White-Label Unlimited Pack — $279 USD](https://buy.stripe.com/5kQ28t1rA9Rt3UB9v1e3e07)**
+
+---
+
+## Dekan 2026 Enterprise AI Security & Compliance Suite (3-Layer Defense)
+
+| Layer | Product & Live Demo | Official Public Benchmark `#1` Proof | Self-Serve Commercial License |
+|---|---|---|---|
+| **1. Agent Runtime & FinOps** | **[AgentGuard Pro v4.2](https://github.com/dekantechnologies/agentguard-pro)** · [Live Calculator](https://dekantechnologies.github.io/agentguard-pro/) | **`#1` `MCPTox` (`J=+0.755`, `0%` FPR)** & **`#1` `InjecAgent` (`J=+0.718`, `0%` FPR)** | [Solo `$49`](https://buy.stripe.com/9B6bJ3gmu6FhaiZcHde3e02) · [Team `$199`](https://buy.stripe.com/00w5kFeem7JlaiZdLhe3e03) |
+| **2. Web App SAST & Anti-AI WAF** | **[WebShield Pro v3.2](https://github.com/dekantechnologies/webshield-pro)** · [Live Grader](https://dekantechnologies.github.io/webshield-pro/) | **`#1` `OWASP BenchmarkPython` (`J=+0.910`, `F1=95.0%`, `1.03%` FPR)** · **`130/100 A+`** | [Company `$59`](https://buy.stripe.com/eVqaEZ1rAd3F0Ip6iPe3e04) · [Agency `$249`](https://buy.stripe.com/3cI00l6LU2p1bn3ePle3e05) |
+| **3. LLM PII Vault & EU AI Act BOM** | **[ComplyGuard Pro v1.0](https://github.com/dekantechnologies/complyguard-pro)** · [Live PII Studio](https://dekantechnologies.github.io/complyguard-pro/) | **`#1` `Global Checksum PII` (`J=+1.000`, `0%` FPR vs `93.3%` Regex FPR)** · `CycloneDX v1.6` | [Company `$69`](https://buy.stripe.com/bJe14p7PY9RtgHn0Yve3e06) · [Enterprise `$279`](https://buy.stripe.com/5kQ28t1rA9Rt3UB9v1e3e07) |

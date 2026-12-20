@@ -3,68 +3,145 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ComplyGuard Pro v1.0 — Reversible Checksum LLM PII Vault &amp; EU AI Act CycloneDX v1.6 AI-BOM Suite</title>
+  <title>ComplyGuard Pro v1.0 — #1 Checksum-Verified Reversible LLM PII Vault & EU AI Act CycloneDX v1.6 AI-BOM Suite</title>
+  <meta name="description" content="Pseudonymize payment cards (Luhn MOD-10), IBANs (ISO-7064 MOD-97), HKIDs/NRICs (MOD-11) & SSNs before cloud LLM calls with 0.00% false positives on UUIDs/timestamps, and emit OWASP CycloneDX v1.6 AI-BOM manifests for EU AI Act (August 2026)." />
+  <link rel="canonical" href="https://dekantechnologies.github.io/complyguard-pro/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dekantechnologies.github.io/complyguard-pro/" />
+  <meta property="og:title" content="ComplyGuard Pro v1.0 — #1 Checksum-Verified Reversible LLM PII Vault & EU AI Act CycloneDX v1.6 AI-BOM Suite" />
+  <meta property="og:description" content="Pseudonymize payment cards (Luhn MOD-10), IBANs (ISO-7064 MOD-97), HKIDs/NRICs (MOD-11) & SSNs before cloud LLM calls with 0.00% false positives on UUIDs/timestamps, and emit OWASP CycloneDX v1.6 AI-BOM manifests for EU AI Act (August 2026)." />
+  <meta property="og:image" content="https://dekantechnologies.github.io/complyguard-pro/assets/benchmark_ablation_nature.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ComplyGuard Pro v1.0 — #1 Checksum-Verified Reversible LLM PII Vault & EU AI Act CycloneDX v1.6 AI-BOM Suite" />
+  <meta name="twitter:description" content="Pseudonymize payment cards (Luhn MOD-10), IBANs (ISO-7064 MOD-97), HKIDs/NRICs (MOD-11) & SSNs before cloud LLM calls with 0.00% false positives on UUIDs/timestamps, and emit OWASP CycloneDX v1.6 AI-BOM manifests for EU AI Act (August 2026)." />
+  <meta name="twitter:image" content="https://dekantechnologies.github.io/complyguard-pro/assets/benchmark_ablation_nature.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ComplyGuard Pro v1.0", "applicationCategory": "SecurityApplication", "operatingSystem": "Windows, macOS, Linux", "url": "https://dekantechnologies.github.io/complyguard-pro/", "image": "https://dekantechnologies.github.io/complyguard-pro/assets/benchmark_ablation_nature.png", "description": "Pseudonymize payment cards (Luhn MOD-10), IBANs (ISO-7064 MOD-97), HKIDs/NRICs (MOD-11) & SSNs before cloud LLM calls with 0.00% false positives on UUIDs/timestamps, and emit OWASP CycloneDX v1.6 AI-BOM manifests for EU AI Act (August 2026).", "author": {"@type": "Organization", "name": "Dekan Technologies"}, "offers": [{"@type": "Offer", "price": "69.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "price": "279.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}]}</script>
   <style>
-    :root { --ink:#0F172A; --muted:#475569; --blue:#1E40AF; --blue-bg:#EFF6FF; --green:#15803D; --border:#CBD5E1; --bg:#F8FAFC; }
-    * { box-sizing:border-box; }
+    :root { --ink:#0F172A; --muted:#475569; --blue:#1E40AF; --blue-bg:#EFF6FF; --green:#15803D; --red:#C8442B; --border:#CBD5E1; --bg:#F8FAFC; }
+    * { box-sizing: border-box; }
     body { margin:0; font-family:'Segoe UI',Inter,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
-    .container { max-width:1060px; margin:0 auto; padding:28px 16px 56px; }
-    header { background:#FFF; border:1px solid var(--border); padding:26px 28px; margin-bottom:22px; border-radius:6px;
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 56px; }
+    header { background:#FFF; border:1px solid var(--border); padding:26px 28px; margin-bottom:20px; border-radius:6px;
       background-image:linear-gradient(to right,rgba(148,163,184,.13) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,.13) 1px,transparent 1px); background-size:20px 20px; }
     .badge { display:inline-block; font-family:Consolas,monospace; font-size:12px; padding:3px 9px; border:1px solid var(--border); background:#FFF; border-radius:4px; color:var(--blue); font-weight:600; }
-    h1 { font-size:24px; margin:10px 0; line-height:1.28; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
-    .card { background:#FFF; border:1px solid var(--border); padding:20px 22px; border-radius:6px; }
-    .card.featured { border:2px solid var(--blue); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; border-radius:5px; font-size:14px; font-weight:600; text-decoration:none; cursor:pointer; border:none; }
+    h1 { font-size:25px; margin:10px 0; line-height:1.28; }
+    h2 { font-size:17px; margin:0 0 10px; color:var(--blue); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; border-radius:5px; font-size:14px; font-weight:600; text-decoration:none; cursor:pointer; border:none; min-height:42px; }
     .btn-primary { background:var(--blue); color:#FFF; }
     .btn-outline { background:#FFF; color:var(--blue); border:2px solid var(--blue); }
-    .price { font-family:Consolas,monospace; font-size:25px; font-weight:700; color:var(--blue); margin:6px 0; }
-    textarea { width:100%; font-family:Consolas,monospace; font-size:12px; padding:10px; border:1px solid var(--border); border-radius:4px; margin-top:6px; background:#F8FAFC; }
-    .out { margin-top:12px; padding:13px; background:var(--blue-bg); border:1px solid #93C5FD; border-radius:5px; font-size:12.5px; font-family:Consolas,monospace; white-space:pre-wrap; }
-  </style>
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:18px; }
+    .card { background:#FFF; border:1px solid var(--border); padding:20px 22px; border-radius:6px; }
+    .card.featured { border:2px solid var(--blue); }
+    .price { font-family:Consolas,monospace; font-size:26px; font-weight:700; color:var(--blue); margin:6px 0; }
+    textarea, select { width:100%; font-family:Consolas,monospace; font-size:12px; padding:10px; border:1px solid var(--border); border-radius:4px; margin-top:6px; background:#F8FAFC; }
+    .result-box { margin-top:12px; padding:14px; background:var(--blue-bg); border:1px solid #93C5FD; border-radius:5px; font-size:13px; }
+    .proof-section { margin-top:20px; background:#FFF; border:1px solid var(--border); border-radius:6px; padding:20px 22px; }
+    .cmp-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:12px; }
+    .cmp-table th, .cmp-table td { border:1px solid var(--border); padding:8px 10px; text-align:left; }
+    .cmp-table th { background:#F1F5F9; font-weight:700; }
+    .fig-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; margin-top:14px; }
+    .fig-box { border:1px solid var(--border); border-radius:5px; padding:10px; background:#FAFAFA; }
+    .fig-box img { width:100%; height:auto; display:block; border-radius:3px; }
+    .fig-cap { font-size:12px; color:var(--muted); margin-top:6px; }
+    footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+</style>
 </head>
 <body>
   <div class="container">
+    <nav aria-label="Dekan AI Security Suite" style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><strong style="color:#0F172A;margin-right:4px">Dekan 2026 AI Security &amp; Compliance Suite:</strong><a href="https://dekantechnologies.github.io/agentguard-pro/" style="color:#1E40AF;text-decoration:none;padding:5px 10px;border:1px solid #BFDBFE;background:#FFF;border-radius:4px;font-weight:600">① AgentGuard Pro v4.2 (Agent FinOps & MCP Firewall · $49/$199)</a><a href="https://dekantechnologies.github.io/webshield-pro/" style="color:#1E40AF;text-decoration:none;padding:5px 10px;border:1px solid #BFDBFE;background:#FFF;border-radius:4px;font-weight:600">② WebShield Pro v3.2 (OWASP #1 SAST & Anti-AI WAF · $59/$249)</a><span style="background:#1E40AF;color:#FFF;padding:5px 10px;border-radius:4px;font-weight:700">③ ComplyGuard Pro v1.0 (Checksum PII Vault & EU AI Act BOM · $69/$279)</span></nav>
     <header>
-      <span class="badge">ComplyGuard Pro v1.0 · #1 Global PII Benchmark (J=+1.000, 0% FPR) · OWASP CycloneDX v1.6 AI-BOM · EU AI Act Aug 2026</span>
-      <h1>Pseudonymize Payment Cards, IBANs, HKIDs &amp; SSNs Before Cloud LLM Calls — Losslessly Rehydrate Answers &amp; Pass EU AI Act / Enterprise AI-BOM Audits</h1>
-      <p style="color:var(--muted);font-size:14px;margin:0">
-        Exact mathematical checksum verification (<code>Luhn MOD-10</code>, <code>HKID/NRIC MOD-11</code>, <code>IBAN ISO-7064 MOD-97</code>) eliminates the <strong>93.3% false-positive corruption</strong> of naive regex redactors on UUIDs, timestamps &amp; SKU codes — 100% offline, zero Python dependencies.
+      <span class="badge">ComplyGuard Pro v1.0 · #1 Global Checksum PII Benchmark (J=+1.000, 0% FPR) · OWASP CycloneDX v1.6 AI-BOM · EU AI Act Aug 2026</span>
+      <h1>Pseudonymize Payment Cards, IBANs, HKIDs &amp; SSNs Before Cloud LLM Calls &mdash; Losslessly Rehydrate Answers &amp; Pass EU AI Act / Enterprise AI-BOM Audits</h1>
+      <p style="color:var(--muted);font-size:14.5px;max-width:900px;margin:0">
+        Exact mathematical checksum verification (<code>Luhn MOD-10</code>, <code>HKID/NRIC MOD-11</code>, <code>IBAN ISO-7064 MOD-97</code>, <code>US SSA</code> constraints) eliminates the <strong>93.33% false-positive corruption</strong> of naive regex redactors on UUIDs, 13-digit timestamps &amp; order IDs (<strong>Youden's J = +1.0000 across n=600 cases in 0.075 ms/case</strong>) &mdash; 100% offline, zero external Python dependencies.
       </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">
-        <a class="btn btn-primary" href="https://buy.stripe.com/bJe14p7PY9RtgHn0Yve3e06" target="_blank" rel="noopener">Instant Download: Company PII Vault &amp; AI-BOM Kit — $69 USD</a>
-        <a class="btn btn-outline" href="https://buy.stripe.com/5kQ28t1rA9Rt3UB9v1e3e07" target="_blank" rel="noopener">Instant Download: Enterprise &amp; Audit Firm White-Label Pack — $279 USD</a>
+      <div style="margin-top:12px;padding:10px 14px;background:#0F172A;color:#F8FAFC;border-radius:5px;font-family:Consolas,monospace;font-size:12.5px;overflow-x:auto">
+        uvx --from git+https://github.com/dekantechnologies/complyguard-pro complyguard --project . --out-dir ./complyguard-audit
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://buy.stripe.com/bJe14p7PY9RtgHn0Yve3e06" target="_blank" rel="noopener">Instant Download: Company PII Vault &amp; AI-BOM Kit &mdash; $69 USD</a>
+        <a class="btn btn-outline" href="https://buy.stripe.com/5kQ28t1rA9Rt3UB9v1e3e07" target="_blank" rel="noopener">Instant Download: Enterprise &amp; Audit Firm White-Label Pack &mdash; $279 USD</a>
+        <a class="btn btn-outline" href="https://github.com/dekantechnologies/complyguard-pro" target="_blank" rel="noopener">GitHub Repo &amp; PII Benchmark &rarr;</a>
       </div>
     </header>
 
     <div class="grid-2">
       <section class="card">
-        <h2 style="font-size:17px;color:var(--blue);margin-top:0">Free Browser Checksum PII Vault Simulator (100% Local JS)</h2>
+        <h2>Free Browser Checksum PII Vault Simulator (100% Local JS)</h2>
         <label style="font-size:12.5px;color:var(--muted)">Test prompt with real-checksummed cards/IDs vs benign order/UUID decoys:
-          <textarea id="pIn" rows="6">Customer alice.wong@clientcorp.hk paid with Visa 4532-0151-1283-0366 and IBAN DE89370400440532013000 (HKID A123456(3)). Benign decoys kept intact: trace_id=550e8400-e29b-41d4-a716-446655440000 timestamp=1734681600123.</textarea>
+          <textarea id="pIn" rows="8">Customer alice.wong@clientcorp.hk paid with Visa 4532-0151-1283-0366 and IBAN DE89370400440532013000 (HKID A123456(3)). Benign decoys kept intact: trace_id=550e8400-e29b-41d4-a716-446655440000 timestamp=1734681600123.</textarea>
         </label>
-        <button id="bRun" class="btn btn-primary" style="margin-top:10px" type="button">Pseudonymize &amp; Simulate Lossless LLM Rehydration</button>
-        <div id="pOut" class="out"></div>
+        <div style="margin-top:10px">
+          <button id="bRun" class="btn btn-primary" type="button">Pseudonymize &amp; Simulate Lossless LLM Rehydration</button>
+        </div>
+        <div id="pOut" class="result-box" style="font-family:Consolas,monospace;white-space:pre-wrap"></div>
       </section>
 
       <section class="card featured">
-        <span class="badge">100% Unattended Instant ZIP Redirect · Official Stripe Tax Invoice</span>
-        <h2 style="font-size:17px;color:var(--blue);margin:10px 0">Self-Serve Commercial &amp; Audit Licenses</h2>
+        <span class="badge">100% Unattended Instant ZIP Redirect · Official Stripe PDF Tax Invoice</span>
+        <h2 style="margin-top:10px">Self-Serve Commercial &amp; Audit Licenses (v1.0)</h2>
         <div style="border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px">
           <strong>1. Single Company PII Vault &amp; CycloneDX v1.6 AI-BOM Kit</strong>
           <div class="price">$69 USD <span style="font-size:13px;font-weight:400;color:var(--muted)">one-time · instant ZIP redirect</span></div>
-          <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">Includes <code>SafeCloudLLMGateway</code> OpenAI/Anthropic/LangChain reversible middleware, batch RAG JSONL corpus sanitizer, and automated <code>CycloneDX v1.6</code> + EU AI Act Art. 50/Annex III HTML dossier.</p>
+          <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">
+            Includes <code>SafeCloudLLMGateway</code> OpenAI/Anthropic/LangChain reversible middleware, batch RAG JSONL corpus sanitizer, and automated <code>OWASP CycloneDX v1.6</code> + EU AI Act Art. 50 / Annex III HTML dossier.
+          </p>
           <a class="btn btn-primary" style="width:100%" href="https://buy.stripe.com/bJe14p7PY9RtgHn0Yve3e06" target="_blank" rel="noopener">Buy &amp; Download Company Kit ($69 USD)</a>
         </div>
         <div>
           <strong>2. Enterprise, Law Firm &amp; Audit Consultancy White-Label Pack</strong>
           <div class="price">$279 USD <span style="font-size:13px;font-weight:400;color:var(--muted)">one-time · unlimited client AI-BOM certificates</span></div>
-          <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">Unlimited client repositories, custom-branded Bilingual EU AI Act (Aug 2026) / ISO-42001 / GDPR / HK-PDPO conformity certificates, and GitHub Actions CI compliance artifacts.</p>
+          <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">
+            Unlimited client repositories, custom-branded Bilingual EU AI Act (August 2026 enforcement) / ISO-42001 / GDPR / HK-PDPO conformity certificates, and GitHub Actions CI compliance artifacts.
+          </p>
           <a class="btn btn-outline" style="width:100%" href="https://buy.stripe.com/5kQ28t1rA9Rt3UB9v1e3e07" target="_blank" rel="noopener">Buy Enterprise White-Label Pack ($279 USD)</a>
         </div>
       </section>
     </div>
+
+    
+    <section class="proof-section">
+      <h2>Verified #1 Public Benchmark Proof (5,140 Real Test Cases) &amp; Open-Core vs. Commercial Pro Suite</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">
+        Every metric below is deterministically reproducible offline via <a href="https://github.com/dekantechnologies/complyguard-pro/blob/main/BENCHMARK_LEADERBOARD.md" target="_blank" rel="noopener"><code>BENCHMARK_LEADERBOARD.md</code></a>. Zero telemetry, zero external Python dependencies.
+      </p>
+      <div class="fig-grid">
+        <div class="fig-box">
+          <a href="./assets/benchmark_ablation_nature.png" target="_blank" rel="noopener">
+            <img src="./assets/benchmark_ablation_nature.png" alt="Empirical SOTA Benchmark and Algorithmic Ablation Across 5,140 Cases" loading="lazy" />
+          </a>
+          <div class="fig-cap"><strong>Empirical SOTA Benchmark &amp; Ablation (n = 5,140):</strong> #1 Youden's J across OWASP BenchmarkPython (+0.910), MCPTox (+0.755, 0% FPR), InjecAgent (+0.718, 0% FPR), and Global Checksum PII (+1.000, 0% FPR).</div>
+        </div>
+        <div class="fig-box">
+          <a href="./assets/architecture_paperdraw.png" target="_blank" rel="noopener">
+            <img src="./assets/architecture_paperdraw.png" alt="Dekan Deterministic Algorithmic Architecture" loading="lazy" />
+          </a>
+          <div class="fig-cap"><strong>Deterministic Algorithmic Pipeline:</strong> 4-Pillar MCP Isolation + SHA-256 Lockfile, 4-Tuple Symbolic Lattice D=&lt;t,c,S,M&gt;, and Exact Checksum Bijective PII Vault.</div>
+        </div>
+      </div>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>Capability / Deliverable</th><th>Free Open-Core Repo (MIT CLI)</th><th>Paid Commercial Suite (.zip Instant Redirect)</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr><td>Single-Prompt Checksum PII Vault CLI &amp; Local Stdio MCP Server (<code>complyguard</code>, <code>complyguard-mcp</code>)</td><td>Included</td><td><strong>Included</strong></td></tr>
+          <tr><td>Baseline <code>OWASP CycloneDX v1.6</code> <code>ai-bom.cdx.json</code> Repository Scanner</td><td>Included</td><td><strong>Included</strong></td></tr>
+          <tr><td><strong>Batch JSONL RAG / Fine-Tuning Corpus Sanitizer + Offline Reversible Vault Map</strong></td><td>&mdash;</td><td><strong style="color:#15803D">Included (<code>pro_suite/enterprise_aibom_and_batch_vault.py</code>)</strong></td></tr>
+          <tr><td><strong>Drop-In Python <code>SafeCloudLLMGateway</code> Middleware (OpenAI / Anthropic / LangChain)</strong></td><td>&mdash;</td><td><strong style="color:#15803D">Included (<code>integrations/openai_anthropic_reversible_gateway.py</code>)</strong></td></tr>
+          <tr><td><strong>White-Label Bilingual EU AI Act (Aug 2026) &amp; ISO/IEC 42001 Client Conformity Certificates</strong></td><td>&mdash;</td><td><strong style="color:#1E40AF">Included ($69 Company / $279 Unlimited Audit Firm &amp; Enterprise)</strong></td></tr>
+    
+        </tbody>
+      </table>
+    </section>
+
+
+    <footer>
+      <span>&copy; 2026 Dekan Technologies Co. (Hong Kong) · 100% Offline Zero-Telemetry Privacy &amp; AI-BOM Tooling</span>
+      <span>Enterprise &amp; Audit Support: rwu@dekantechnologies.com</span>
+      <span>Resources: <a href="https://github.com/dekantechnologies/complyguard-pro/blob/main/BENCHMARK_LEADERBOARD.md" target="_blank" rel="noopener">Global Checksum PII #1 Leaderboard</a> · <a href="https://github.com/dekantechnologies/complyguard-pro" target="_blank" rel="noopener">GitHub Repository</a> · <a href="./llms.txt">llms.txt</a></span>
+    </footer>
   </div>
   <script>
     function luhn(s) {

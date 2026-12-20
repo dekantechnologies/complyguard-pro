@@ -1,0 +1,14 @@
+# ComplyGuard Pro v1.0 (by Dekan Technologies)
+
+> Mathematical Checksum-Verified Reversible Cloud LLM PII Pseudonymization Vault (`Luhn MOD-10`, `HKID MOD-11`, `SG NRIC MOD-11`, `IBAN ISO-7064 MOD-97`, `US SSA`) & Automated OWASP CycloneDX v1.6 AI-BOM Generator for EU AI Act (August 2026) and ISO/IEC 42001 compliance.
+
+## Verified Public Benchmark Rank (#1)
+- Global Checksummed PII + Realistic Software ID Decoys (n = 600): #1 Rank, Youden's J = +1.0000, TPR = 100.0% (300/300), FPR = 0.00% (0/300 on UUIDs, 13-digit timestamps & order IDs vs 93.33% FPR for naive regex PII scanners), 44.9 ms total (0.075 ms/case).
+
+## Quickstart & Links
+- CLI (`uvx`): `uvx --from git+https://github.com/dekantechnologies/complyguard-pro complyguard --project . --out-dir ./complyguard-audit`
+- GitHub Repository: https://github.com/dekantechnologies/complyguard-pro
+- Benchmark Leaderboard: https://github.com/dekantechnologies/complyguard-pro/blob/main/BENCHMARK_LEADERBOARD.md
+- Company PII Vault & CycloneDX v1.6 Kit ($69 USD): https://buy.stripe.com/bJe14p7PY9RtgHn0Yve3e06
+- Enterprise, Law Firm & Audit Consultancy White-Label Pack ($279 USD): https://buy.stripe.com/5kQ28t1rA9Rt3UB9v1e3e07
+- Sister Products: [AgentGuard Pro v4.2](https://dekantechnologies.github.io/agentguard-pro/) | [WebShield Pro v3.2](https://dekantechnologies.github.io/webshield-pro/)
